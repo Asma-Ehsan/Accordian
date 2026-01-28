@@ -1,0 +1,154 @@
+//line 28 : <button onClick={() => setenableMultiSelection(!enableMultiSelection)}>Enable Multi Selection</button>
+
+Part 1: onClick
+onClick={...}
+
+
+This means:
+
+“Run some code when the button is clicked.”
+
+Part 2: the arrow function
+() => setenableMultiSelection(!enableMultiSelection)
+
+
+This is a small function that runs on click.
+
+Think of it like:
+
+“When clicked, do this one action.”
+
+Part 3: enableMultiSelection
+
+This is a state variable (created using useState).
+
+Example:
+
+const [enableMultiSelection, setenableMultiSelection] = useState(false);
+
+
+enableMultiSelection stores the current value (true or false)
+
+setenableMultiSelection updates that value
+
+Part 4: !enableMultiSelection
+
+The ! means NOT.
+
+So:
+
+if enableMultiSelection is false
+
+!enableMultiSelection becomes true
+
+if it is true
+
+!enableMultiSelection becomes false
+
+It flips the value.
+
+Part 5: setenableMultiSelection(...)
+setenableMultiSelection(!enableMultiSelection)
+
+
+This means:
+
+“Update the state to the opposite value.”
+
+----------------------------------------------------------------------------------------------
+
+//Line 46
+
+The outer condition
+{enableMultiSelection ? ... : ...}
+
+
+This is a ternary operator.
+It works like an if–else.
+
+In simple words:
+
+if enableMultiSelection is true → run the first part
+
+if enableMultiSelection is false → run the second part
+
+Case 1: Multi selection is ON
+multiple.indexOf(dataItem.id) !== -1 && (
+  <div className="content">{dataItem.answer}</div>
+)
+
+
+Let’s simplify it.
+
+multiple
+
+This is an array that stores IDs of items that are open.
+
+Example:
+
+multiple = [1, 3, 5]
+
+multiple.indexOf(dataItem.id)
+
+It finds the position of dataItem.id in the array
+
+If found → returns a number (0, 1, 2, etc)
+
+If not found → returns -1
+
+!== -1
+
+This means:
+
+“Is this id present in the array?”
+
+&&
+
+This means:
+
+“If the condition is true, then show the answer.”
+
+So this part means:
+
+If this item’s id is in the multiple array, show its answer.
+
+Case 2: Multi selection is OFF (single selection)
+selected === dataItem.id && (
+  <div className="content">{dataItem.answer}</div>
+)
+
+
+This is easier.
+
+selected stores one id
+
+We check:
+
+selected === dataItem.id
+
+
+If yes:
+
+show the answer
+
+If no:
+
+show nothing
+
+So only one item opens at a time.
+
+Putting it all together (plain English)
+
+If multi selection is enabled, show the answer only for items whose id is inside the multiple array.
+Otherwise, show the answer only for the item whose id matches selected.
+
+Same logic written like normal if–else (easier to imagine)
+if (enableMultiSelection) {
+  if (multiple includes dataItem.id) {
+    show answer
+  }
+} else {
+  if (selected equals dataItem.id) {
+    show answer
+  }
+}
